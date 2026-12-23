@@ -1,0 +1,67 @@
+{
+  "id": "com.example.sac.chatbot",
+  "version": "1.0.0",
+  "name": "SAC Chat Bot",
+  "description": "Simple SAP Analytics Cloud chatbot widget that sends messages to a Flask LLM backend.",
+  "newInstancePrefix": "ChatBot",
+  "vendor": "Custom",
+  "eula": "",
+  "license": "",
+  "webcomponents": [
+    {
+      "kind": "main",
+      "tag": "sac-chat-widget",
+      "url": "https://your-server.example.com/chat-bot-widget/chat-widget.js",
+      "integrity": "",
+      "ignoreIntegrity": true
+    }
+  ],
+  "properties": {
+    "apiUrl": {
+      "type": "string",
+      "description": "Flask /chat API endpoint URL",
+      "default": "http://localhost:5000/chat"
+    },
+    "title": {
+      "type": "string",
+      "description": "Chat header title",
+      "default": "AI Assistant"
+    },
+    "width": {
+      "type": "integer",
+      "default": 360
+    },
+    "height": {
+      "type": "integer",
+      "default": 520
+    }
+  },
+  "methods": {
+    "setApiUrl": {
+      "description": "Set the Flask /chat API URL",
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string",
+          "description": "Backend /chat endpoint URL"
+        }
+      ],
+      "body": "this.apiUrl = url;"
+    },
+    "clearChat": {
+      "description": "Clear all chat messages",
+      "body": "this.clearChat();"
+    }
+  },
+  "events": {
+    "onMessageSent": {
+      "description": "Fired when the user sends a message"
+    },
+    "onResponseReceived": {
+      "description": "Fired when the backend returns a reply"
+    },
+    "onError": {
+      "description": "Fired when a backend request fails"
+    }
+  }
+}
